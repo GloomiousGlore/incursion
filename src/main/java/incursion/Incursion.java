@@ -46,7 +46,7 @@ public class Incursion implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(Payloads.Action.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
             if (!player.getInventory().contains(new ItemStack(GAUNTLET))) return;
-            switch (p.type()) {
+            switch (p.action()) {
                 case 0 -> EVENT.equip(player, p.a(), p.b());
                 case 1 -> EVENT.start(player, p.a() >= 0 && p.a() < Rules.Crisis.values().length ? Rules.Crisis.values()[p.a()] : null, null);
                 case 2 -> EVENT.requestStop(player);
