@@ -8,11 +8,11 @@ import net.minecraft.resources.ResourceLocation;
 public final class Payloads {
     private Payloads() {}
 
-    /** Client to server. type: 0 equip, 1 start (a = crisis or -1), 2 stop, 3 replay. */
-    public record Action(int type, int a, int b) implements CustomPacketPayload {
+    /** Client to server. action: 0 equip, 1 start (a = crisis or -1), 2 stop, 3 replay. */
+    public record Action(int action, int a, int b) implements CustomPacketPayload {
         public static final Type<Action> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("incursion", "action"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Action> CODEC = StreamCodec.of(
-            (buf, v) -> { buf.writeInt(v.type); buf.writeInt(v.a); buf.writeInt(v.b); },
+            (buf, v) -> { buf.writeInt(v.action); buf.writeInt(v.a); buf.writeInt(v.b); },
             buf -> new Action(buf.readInt(), buf.readInt(), buf.readInt()));
         @Override public Type<Action> type() { return TYPE; }
     }
